@@ -1,0 +1,29 @@
+{
+  "manifest": {
+    "schema": "heirloom-continuity-demo/1",
+    "checkpoint": "LANTERN-001",
+    "fictional": true,
+    "records": [
+      {
+        "path": "chapter.txt",
+        "bytes": 252,
+        "sha256": "0b97f2ebdf9d9f35dc82391273f996427ceb88846f1271c16650f3ebc9a71334"
+      },
+      {
+        "path": "handoff.txt",
+        "bytes": 224,
+        "sha256": "e6a0012e9a5abecfaa8625ab34e7d12809f5583d00f6a004f4fbf8486cedbe62"
+      },
+      {
+        "path": "decisions.txt",
+        "bytes": 213,
+        "sha256": "5cd2e835228923180752eae7c5a28452028466a355c4f2f560d06ede31f23cfc"
+      }
+    ]
+  },
+  "payloads": {
+    "chapter.txt": "PROJECT LANTERN \u2014 Fictional community seed library\nCheckpoint 01 | 2026-12-10\nGoal: Create a seed catalog that volunteers can maintain without a single cloud service.\nDecision: Keep a readable local copy of catalog records and document each handoff.\n",
+    "handoff.txt": "PROJECT LANTERN \u2014 Handoff\nCompleted: catalog fields agreed; example records created.\nNext: invite volunteers to review accessibility and offline usability.\nOpen question: who maintains the archive after the initial trial?\n",
+    "decisions.txt": "PROJECT LANTERN \u2014 Decision register\nD-001: Use plain UTF-8 text for portable records.\nD-002: Record SHA-256 digests at each checkpoint.\nD-003: Treat integrity as evidence of unchanged bytes, not proof of truth.\n"
+  }
+}
