@@ -18,4 +18,16 @@ function render(results){const root=el('records');root.replaceChildren();for(con
 async function verify(){const ticket=++generation;const snapshot=structuredClone(payloads);const result=el('result');result.className='result';result.textContent='Calculating SHA-256…';try{if(!globalThis.crypto?.subtle)throw Error('Web Crypto is unavailable; use HTTPS or a modern local browser.');const rows=await Promise.all(manifest.records.map(async r=>{const present=Object.hasOwn(snapshot,r.path),content=present?snapshot[r.path]:null,bytes=present?enc.encode(content):null,actualHash=bytes?await hash(bytes):null;return {path:r.path,expectedBytes:r.bytes,expectedHash:r.sha256,actualBytes:bytes?.length??null,actualHash,content,status:!present?'MISSING':bytes.length===r.bytes&&actualHash===r.sha256?'MATCH':'CHANGED'};}));if(ticket!==generation)return;const extras=Object.keys(snapshot).filter(p=>!manifest.records.some(r=>r.path===p));const matches=rows.filter(r=>r.status==='MATCH').length;const pass=matches===rows.length&&!extras.length;render(rows);result.className='result '+(pass?'pass':'fail');result.textContent=(pass?'PASS':'FAIL')+' — '+matches+' of '+rows.length+' records match'+(extras.length?'; '+extras.length+' unexpected records':'')+'.';}catch(e){if(ticket===generation){result.className='result fail';result.textContent='Verification unavailable: '+e.message;el('records').replaceChildren();}}}
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 el('manifest').textContent=JSON.stringify(manifest,null,2);el('verify').onclick=verify;el('alter').onclick=()=>{payloads['chapter.txt']=original.payloads['chapter.txt'].replace('Create a seed catalog','Create a food catalog');verify();};el('remove').onclick=()=>{delete payloads['handoff.txt'];verify();};el('restore').onclick=()=>{payloads=structuredClone(original.payloads);verify();};el('download').onclick=()=>download({manifest,payloads},'lantern-current.json');el('downloadClean').onclick=()=>download(original,'lantern-original.json');verify();
-</script></body></html>
+</script><p id="observer-privacy">Privacy: We count approximate visits using an aggregate counter, with no visitor profiles or tracking cookies. A temporary tab-session flag prevents most refresh duplicates. Hosting providers process network requests. Global Privacy Control and Do Not Track are respected.</p>
+<script type="module">
+import { countVisit } from './observer-client.mjs';
+const endpoint = 'https://heirloom-observer.urnanabhaya.workers.dev/visit';
+function start() {
+  if (document.visibilityState !== 'visible') return;
+  document.removeEventListener('visibilitychange', start);
+  void countVisit(endpoint).catch(() => {});
+}
+document.addEventListener('visibilitychange', start);
+start();
+</script>
+</body></html>
